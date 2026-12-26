@@ -9,11 +9,13 @@
   <meta name="description" content="CLS JStack Solutions provides scalable web, cloud and IT services.">
   <meta name="keywords" content="CLS JStack Solutions, Web Development, Cloud Services, IT Consulting">
   <meta name="author" content="CLS JStack Solutions">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.emailjs.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://clsjstacksolutions.com/">
 
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -177,7 +179,7 @@
       height: 100vh;
       background:
         linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)),
-        url("https://www.datocms-assets.com/132613/1724440968-creditgreenpeace-greatbearrainforest-spruceinterior-2.jpg?w=1200");
+        url("images/hero-bg.jpg");
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -252,7 +254,7 @@
       min-height: 90vh;
       background: 
         linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.7)),
-        url("https://optazen.com/img/9-services.jpeg");
+        url("images/services-bg.jpg");
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -314,7 +316,7 @@
       position: relative;
       background: 
         linear-gradient(rgba(248, 250, 252, 0.95), rgba(248, 250, 252, 0.95)),
-        url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2069");
+        url("images/contact-bg.jpg");
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -350,6 +352,16 @@
       background: #f1f5f9;
     }
 
+    .member-initials {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
     .member-image img {
       width: 100%;
       height: 100%;
@@ -410,12 +422,6 @@
     .contact-form button:hover { background: var(--primary-blue); }
 
     /* TESTIMONIALS & FOOTER */
-    #customers .swiper-slide {
-      padding: 40px;
-      background: #f8fafc;
-      border-radius: 12px;
-      text-align: center;
-    }
 
     blockquote {
       font-style: italic;
@@ -470,7 +476,6 @@
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="products.html" class="nav-product-btn">Products <span class="badge">Soon</span></a></li>
-      <li><a href="#customers">Clients</a></li>
       <li><a href="#team">Team</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -481,7 +486,7 @@
   <div class="hero-content">
     <h1>CLS JStack Solutions</h1>
     <p>Engineering enterprise software, high-performance cloud architectures, and AI-driven automation.</p>
-    <a href="#contact" class="btn-primary">Request a Inquiry</a>
+    <a href="#contact" class="btn-primary">Request an Inquiry</a>
   </div>
 </section>
 
@@ -513,20 +518,6 @@
   </div>
 </section>
 
-<section id="customers" class="fade-in">
-  <div class="container">
-    <h2></h2>
-    <div class="swiper-container">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide">
-          <blockquote>“”</blockquote>
-          <cite>— </cite>
-        </div>
-      </div>
-      <div class="swiper-pagination"></div>
-    </div>
-  </div>
-</section>
 
 <section id="team">
   <div class="container">
@@ -535,7 +526,7 @@
     <div class="team-grid">
       <div class="team-member">
         <div class="member-image">
-          <img src="img.png" alt="Lead Architect">
+          <span class="member-initials" aria-label="Lovedeep Sangha">LS</span>
         </div>
         <h3>Lovedeep Sangha</h3>
         <p>Lead Architect & Strategy</p>
@@ -564,97 +555,7 @@
   <p>© 2026 CLS JStack Solutions. Precision Engineering. Global Delivery.</p>
 </footer>
 
-<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-  new Swiper('.swiper-container', {
-    loop: true,
-    autoplay: { delay: 5000 },
-    pagination: { el: '.swiper-pagination', clickable: true }
-  });
-</script>
-
- <!-- EMAILJS -->
-  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-
-  <script>
-    (function () {
-      emailjs.init("VRAfk8bmSTaPID3je"); // 🔑 Replace with your EmailJS Public Key
-    })();
-
-    const form = document.getElementById("contactForm");
-    const status = document.getElementById("formStatus");
-    const submitBtn = document.getElementById("submitBtn");
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      submitBtn.disabled = true;
-      status.style.color = "#1F4E5F";
-      status.textContent = "Sending message...";
-
-      const templateParams = {
-        name: document.getElementById("name").value,
-        email: document.getElementById("email").value,
-        message: document.getElementById("message").value
-      };
-
-      emailjs
-        .send(
-          "service_mgxecdf",   // 🔑 Replace
-          "template_tazo1bd",  // 🔑 Replace
-          templateParams
-        )
-        .then(() => {
-          status.style.color = "green";
-          status.textContent = "✅ Message sent successfully!";
-          form.reset();
-          submitBtn.disabled = false;
-        })
-        .catch((error) => {
-          console.error("EmailJS Error:", error);
-          status.style.color = "red";
-          status.textContent = "❌ Failed to send message. Please try again.";
-          submitBtn.disabled = false;
-        });
-    });
-    // Mobile Menu Logic
-const menuToggle = document.getElementById('mobile-menu');
-const navLinks = document.querySelector('.nav-links');
-
-menuToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('active');
-  
-  // Animate Hamburger to 'X'
-  const spans = menuToggle.querySelectorAll('span');
-  if(navLinks.classList.contains('active')) {
-    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-    spans[1].style.opacity = '0';
-    spans[2].style.transform = 'rotate(-45deg) translate(7px, -7px)';
-  } else {
-    spans[0].style.transform = 'none';
-    spans[1].style.opacity = '1';
-    spans[2].style.transform = 'none';
-  }
-});
-
-// Close menu when a link is clicked
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-    // Reset Hamburger icon
-    menuToggle.querySelectorAll('span').forEach(s => s.style.transform = 'none');
-    menuToggle.querySelectorAll('span')[1].style.opacity = '1';
-  });
-});
-  </script>
-
+<script src="vendor/emailjs-browser-5.0.3.min.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
